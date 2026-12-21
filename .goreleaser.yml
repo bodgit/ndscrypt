@@ -1,0 +1,46 @@
+---
+version: 2
+
+archives:
+  - formats: [tar.gz]
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+
+before:
+  hooks:
+    - go mod tidy
+
+builds:
+  - binary: ndscrypt
+    main: ./cmd/ndscrypt
+    env:
+      - CGO_ENABLED=0
+    goarch:
+      - amd64
+      - arm64
+    goos:
+      - darwin
+      - linux
+      - windows
+
+checksum:
+  name_template: 'checksums.txt'
+
+signs:
+  - args: ["-u", "{{ .Env.FINGERPRINT }}", "--output", "${signature}", "--detach-sign", "${artifact}"]
+    artifacts: checksum
+
+# release-please writes the release notes
+changelog:
+  disable: true
+
+# release-please creates a draft release named after the tag. Attach the
+# artifacts to it and then publish it, keeping its release notes. This
+# works with immutable releases as the assets are all in place before the
+# release is published.
+release:
+  name_template: '{{ .Tag }}'
+  use_existing_draft: true
+  draft: false
+  mode: keep-existing

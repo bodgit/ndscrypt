@@ -1,0 +1,54 @@
+---
+name: Publish release
+
+# release-please creates a draft release and its tag, the tag push then
+# triggers this. The tag must be created with RELEASE_PLEASE_TOKEN, as tags
+# pushed with GITHUB_TOKEN don't trigger workflows.
+on:
+  push:
+    tags:
+      - v[0-9]+.[0-9]+.[0-9]+
+
+permissions: {}
+
+jobs:
+  goreleaser:
+    name: Run GoReleaser
+    runs-on:
+      - ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      HAS_GPG_KEY: ${{ secrets.GPG_PRIVATE_KEY != '' }}
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+
+      # Signing the checksums is optional, it only happens if the
+      # GPG_PRIVATE_KEY secret, and GPG_PASSPHRASE if needed, are set
+      - name: Import GPG key
+        id: gpg
+        if: ${{ env.HAS_GPG_KEY == 'true' }}
+        uses: crazy-max/ghaction-import-gpg@a5df6135843fedd691afbe38f541d68ee155b7fb # v7.1.0
+        with:
+          gpg_private_key: ${{ secrets.GPG_PRIVATE_KEY }}
+          passphrase: ${{ secrets.GPG_PASSPHRASE }}
+
+      - name: Run GoReleaser
+        uses: goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de # v7.3.0
+        with:
+          distribution: goreleaser
+          version: '~> v2'
+          args: release --clean ${{ steps.gpg.outcome != 'success' && '--skip=sign' || '' }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FINGERPRINT: ${{ steps.gpg.outputs.fingerprint }}
