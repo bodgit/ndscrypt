@@ -1,0 +1,7 @@
+dist/
+*.rom
+*.bin
+*.nds
+*.zip
+*.7z
+cover.out
