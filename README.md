@@ -42,6 +42,30 @@ have an encrypted secure area but no marker, so they can't be detected. The
 `NewRawEncryptReader`) apply the cipher unconditionally and match No-Intro for
 these. Only use them when you know a ROM needs it.
 
+## Command line
+
+```sh
+go install github.com/bodgit/ndscrypt/cmd/ndscrypt@latest
+```
+
+The key is given with `--key` (`-k`) or the `NDSCRYPT_KEY` environment
+variable:
+
+```sh
+export NDSCRYPT_KEY=/path/to/biosnds7.rom
+
+ndscrypt info game.zip                   # encrypted, decrypted or none
+ndscrypt decrypt game.zip game.nds       # from a ZIP or 7-Zip archive
+ndscrypt encrypt game.nds game-enc.nds
+ndscrypt decrypt --in-place *.nds        # rewrites only the secure area
+ndscrypt decrypt - - < in.nds > out.nds  # stdin to stdout
+```
+
+A source can be a ROM, an archive containing one ROM, or `-` for stdin.
+`info` lists every ROM in an archive. A ROM that's already in the requested
+form, or has no secure area, is left unchanged with a warning. Use `--raw` for
+the unlicensed carts described above.
+
 ## Testing
 
 `go test -short` only uses a random key, so it shows the conversions are
