@@ -1,6 +1,10 @@
-# ndscrypt
+[![GitHub release](https://img.shields.io/github/v/release/bodgit/ndscrypt)](https://github.com/bodgit/ndscrypt/releases)
+[![Build Status](https://img.shields.io/github/actions/workflow/status/bodgit/ndscrypt/build.yml?branch=main)](https://github.com/bodgit/ndscrypt/actions?query=workflow%3ABuild)
+[![Coverage Status](https://coveralls.io/repos/github/bodgit/ndscrypt/badge.svg?branch=main)](https://coveralls.io/github/bodgit/ndscrypt?branch=main)
+[![GoDoc](https://godoc.org/github.com/bodgit/ndscrypt?status.svg)](https://godoc.org/github.com/bodgit/ndscrypt)
+![GitHub go.mod Go version](https://img.shields.io/github/go-mod/go-version/bodgit/ndscrypt)
 
-[![Go Reference](https://pkg.go.dev/badge/github.com/bodgit/ndscrypt.svg)](https://pkg.go.dev/github.com/bodgit/ndscrypt)
+# ndscrypt
 
 A Golang library for converting Nintendo DS ROMs between the encrypted and
 decrypted forms catalogued by the No-Intro
