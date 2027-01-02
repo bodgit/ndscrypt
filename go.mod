@@ -3,7 +3,7 @@ module github.com/bodgit/ndscrypt
 go 1.26.3
 
 require (
-	github.com/bodgit/sevenzip v1.6.11
+	github.com/bodgit/sevenzip v1.6.13
 	github.com/spf13/cobra v1.10.2
 	github.com/spf13/viper v1.21.0
 	github.com/stretchr/testify v1.12.1
